@@ -87,6 +87,18 @@ PRODIGY_CS/
 
 ---
 
+## 🧪 Automated Tests
+
+Run the unit tests across Tasks 1–3:
+
+```bash
+python -m unittest discover -s Task_01_Caesar_Cipher -p "test_*.py" -v
+python -m unittest discover -s Task_02_Pixel_Manipulation -p "test_*.py" -v
+python -m unittest discover -s Task_03_Password_Complexity_Checker -p "test_*.py" -v
+```
+
+---
+
 ## 👤 Author & Credentials
 
 - **Intern:** Jeeviraj V
