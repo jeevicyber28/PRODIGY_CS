@@ -23,8 +23,33 @@ class TestPixelManipulation(unittest.TestCase):
             encrypt_image(src, 73, output_path=enc)
             decrypt_image(enc, 73, output_path=dec)
 
-            restored = Image.open(dec)
-            self.assertEqual(list(restored.getdata()), list(orig.getdata()))
+            with Image.open(dec) as restored:
+                self.assertEqual(list(restored.getdata()), list(orig.getdata()))
+
+    def test_rgba_and_grayscale_roundtrip_and_invalid_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rgba_src = os.path.join(tmp, "rgba.png")
+            rgba_enc = os.path.join(tmp, "rgba_enc.png")
+            rgba_dec = os.path.join(tmp, "rgba_dec.png")
+            orig_rgba = Image.new("RGBA", (3, 3), (200, 100, 50, 128))
+            orig_rgba.save(rgba_src)
+            encrypt_image(rgba_src, 99, output_path=rgba_enc)
+            decrypt_image(rgba_enc, 99, output_path=rgba_dec)
+            with Image.open(rgba_dec) as restored:
+                self.assertEqual(list(restored.getdata()), list(orig_rgba.getdata()))
+
+            gray_src = os.path.join(tmp, "gray.png")
+            gray_enc = os.path.join(tmp, "gray_enc.png")
+            gray_dec = os.path.join(tmp, "gray_dec.png")
+            orig_gray = Image.new("L", (3, 3), 240)
+            orig_gray.save(gray_src)
+            encrypt_image(gray_src, 35, output_path=gray_enc)
+            decrypt_image(gray_enc, 35, output_path=gray_dec)
+            with Image.open(gray_dec) as restored_gray:
+                self.assertEqual(list(restored_gray.getdata()), list(orig_gray.getdata()))
+
+            with self.assertRaises(TypeError):
+                encrypt_image(gray_src, True, output_path=gray_enc)
 
 
 if __name__ == "__main__":

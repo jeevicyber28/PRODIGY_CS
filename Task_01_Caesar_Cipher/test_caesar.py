@@ -14,6 +14,13 @@ class TestCaesarCipher(unittest.TestCase):
         encrypted = caesar_encrypt(message, 29)
         self.assertEqual(caesar_decrypt(encrypted, 29), message)
 
+    def test_preserves_unicode_and_validates_types(self):
+        self.assertEqual(caesar_encrypt("Café-2026", 3), "Fdié-2026")
+        with self.assertRaises(TypeError):
+            caesar_encrypt("abc", True)
+        with self.assertRaises(TypeError):
+            caesar_encrypt(123, 3)
+
 
 if __name__ == "__main__":
     unittest.main()
