@@ -30,6 +30,11 @@ class TestPasswordChecker(unittest.TestCase):
         with self.assertRaises(TypeError):
             check_password_strength(None)
 
+    def test_common_weak_password_rejected(self):
+        rating, feedback = check_password_strength("P@ssw0rd")
+        self.assertEqual(rating, "Weak password.")
+        self.assertTrue(any("commonly leaked" in item for item in feedback))
+
 
 if __name__ == "__main__":
     unittest.main()
