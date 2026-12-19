@@ -51,6 +51,11 @@ class TestPixelManipulation(unittest.TestCase):
             with self.assertRaises(TypeError):
                 encrypt_image(gray_src, True, output_path=gray_enc)
 
+            nested_out = os.path.join(tmp, "nested", "sub", "enc.png")
+            saved = encrypt_image(gray_src, 12, output_path=nested_out)
+            self.assertEqual(saved, nested_out)
+            self.assertTrue(os.path.exists(nested_out))
+
 
 if __name__ == "__main__":
     unittest.main()
