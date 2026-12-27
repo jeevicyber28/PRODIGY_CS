@@ -56,6 +56,15 @@ class TestPixelManipulation(unittest.TestCase):
             self.assertEqual(saved, nested_out)
             self.assertTrue(os.path.exists(nested_out))
 
+    def test_rejects_empty_or_in_place_output_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = os.path.join(tmp, "src.png")
+            Image.new("RGB", (2, 2), (10, 20, 30)).save(src)
+            with self.assertRaises(ValueError):
+                encrypt_image(src, 10, output_path="   ")
+            with self.assertRaises(ValueError):
+                encrypt_image(src, 10, output_path=src)
+
 
 if __name__ == "__main__":
     unittest.main()
