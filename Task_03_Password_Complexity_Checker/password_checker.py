@@ -8,7 +8,7 @@ COMMON_WEAK_PASSWORDS = frozenset({
 
 
 def check_password_strength(password: str):
-    """Evaluate password strength across length and character class criteria."""
+    """Evaluate password strength across length, ASCII character classes, and repetition."""
     if not isinstance(password, str):
         raise TypeError("password must be a string.")
 
@@ -41,8 +41,8 @@ def check_password_strength(password: str):
     else:
         feedback.append("Add at least one lowercase letter.")
 
-    # Check for digits
-    if re.search(r"\d", password):
+    # Check for ASCII digits
+    if re.search(r"[0-9]", password):
         strength += 1
     else:
         feedback.append("Add at least one number.")
@@ -53,6 +53,11 @@ def check_password_strength(password: str):
     else:
         feedback.append("Add at least one special character.")
 
+    # Penalize long runs of identical characters (e.g., 'AAAA', '1111')
+    if re.search(r"(.)\1{3,}", password):
+        strength = max(0, strength - 1)
+        feedback.append("Avoid repeating the same character 4 or more times in a row.")
+
     # Provide overall feedback
     if strength == 5:
         return "Strong password!", feedback
@@ -60,6 +65,7 @@ def check_password_strength(password: str):
         return "Moderate password.", feedback
     else:
         return "Weak password.", feedback
+
 
 if __name__ == "__main__":
     pwd = input("Enter your password: ")
