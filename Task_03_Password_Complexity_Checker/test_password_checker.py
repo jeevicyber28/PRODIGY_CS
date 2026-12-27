@@ -35,6 +35,14 @@ class TestPasswordChecker(unittest.TestCase):
         self.assertEqual(rating, "Weak password.")
         self.assertTrue(any("commonly leaked" in item for item in feedback))
 
+    def test_ascii_digits_and_repeated_run_penalty(self):
+        rating_rep, fb_rep = check_password_strength("AAAA1111a!")
+        self.assertEqual(rating_rep, "Moderate password.")
+        self.assertTrue(any("repeating" in item for item in fb_rep))
+
+        rating_uni, fb_uni = check_password_strength("Abcd!٢٣٤")
+        self.assertTrue(any("number" in item for item in fb_uni))
+
 
 if __name__ == "__main__":
     unittest.main()

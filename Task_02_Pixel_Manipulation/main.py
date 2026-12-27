@@ -6,6 +6,10 @@ def _transform_image(path: str, delta: int, output_path: str) -> str:
     """Shift RGB/RGBA or grayscale pixel channels modulo 256 and write output_path."""
     if isinstance(delta, bool) or not isinstance(delta, int):
         raise TypeError("key must be an integer.")
+    if not isinstance(output_path, str) or not output_path.strip():
+        raise ValueError("output_path must be a non-empty string.")
+    if Path(path).resolve() == Path(output_path).resolve():
+        raise ValueError("output_path must differ from input path to avoid overwriting the source image.")
 
     with Image.open(path) as img:
         if img.mode not in ("RGB", "RGBA", "L"):
